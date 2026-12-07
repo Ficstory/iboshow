@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fcf9f3">
+  <title>이보쇼</title>
+  <link rel="icon" href="/demo/assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/demo/style.css">
+  <script type="module" src="/demo/app.js"></script>
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="camera-background" id="camera-background" hidden>
+      <video id="camera-preview" autoplay muted playsinline aria-hidden="true"></video>
+      <div class="camera-shade" aria-hidden="true"></div>
+      <div class="aim-guide" id="aim-guide" aria-hidden="true"></div>
+    </div>
+
+    <header class="topbar">
+      <button class="icon-button brand" id="home-button" aria-label="이보쇼 홈">
+        <img src="/demo/assets/logo.svg" alt="" width="101" height="44">
+      </button>
+      <div class="header-actions">
+        <button class="store-button" id="store-button" aria-label="점포 선택">
+          <span data-icon="pin"></span><span id="store-name">점포 선택</span><span data-icon="down"></span>
+        </button>
+        <button class="icon-button memo-button" id="memo-button" aria-label="쇼핑메모">
+          <img src="/demo/assets/shopping-memo.webp" alt="" width="30" height="30">
+          <span id="memo-count" class="memo-count" aria-hidden="true" hidden></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="welcome" id="welcome" aria-labelledby="welcome-title">
+        <img class="mascot" src="/demo/assets/mascot.png" alt="" width="220" height="180">
+        <h1 id="welcome-title">이보쇼에<br>무엇이든 물어보세요</h1>
+        <p class="welcome-copy">예제 상품 8종으로 검색과 추천을 체험해 보세요.<br>이 시연은 등록된 상품 정보로 답해요.</p>
+        <div class="feature-grid">
+          <button class="feature" data-question="사과 찾아줘">
+            <img src="/demo/assets/discount.webp" alt="" width="45" height="45">
+            <strong>사과 찾기</strong>
+            <span>두 종류 비교하기</span>
+          </button>
+          <button class="feature" data-question="우유와 같이 먹을 상품을 추천해줘">
+            <img src="/demo/assets/recipe.webp" alt="" width="45" height="45">
+            <strong>우유와 먹을 상품</strong>
+            <span>함께 먹는 이유 보기</span>
+          </button>
+          <button class="feature" data-question="쇼핑메모에 뭐가 있어?">
+            <img src="/demo/assets/support.webp" alt="" width="45" height="45">
+            <strong>내 쇼핑메모</strong>
+            <span>담은 상품 확인하기</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="conversation" class="conversation" aria-label="이보쇼와의 대화" hidden>
+        <div id="selected-product" class="selected-product" hidden></div>
+        <div id="chat-scroll" class="chat-scroll">
+          <div id="messages" class="messages" role="log" aria-label="대화 메시지" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="dock">
+      <div id="camera-controls" class="camera-controls" hidden>
+        <p class="camera-status" id="camera-status" role="status"></p>
+        <div class="scan-options">
+          <button class="camera-link" id="retry-camera" type="button" hidden>다시 시도</button>
+          <button class="camera-link" id="manual-barcode" type="button">번호 직접 입력</button>
+        </div>
+        <div class="live-actions">
+          <button class="round secondary" id="rescan" type="button" aria-label="다른 바코드 읽기" title="다른 바코드 읽기"><span data-icon="camera"></span></button>
+          <button class="round secondary" id="camera-chat" type="button" aria-label="글로 질문하기" title="글로 질문하기"><span data-icon="chat"></span></button>
+          <button class="round primary live-mic" id="camera-mic" type="button" aria-label="음성 대화 시작" title="음성 대화 시작"><span data-icon="mic"></span></button>
+          <button class="round secondary" id="close-camera" type="button" aria-label="카메라 닫기" title="카메라 닫기"><span data-icon="close"></span></button>
+        </div>
+      </div>
+      <div id="voice-state" class="voice-state" hidden>
+        <div id="voice-meter" class="voice-meter" aria-hidden="true"><canvas width="95" height="18"></canvas></div>
+        <span id="voice-status" role="status"></span>
+      </div>
+      <div class="composer-feedback" id="composer-feedback" role="status" hidden></div>
+      <div class="composer-wrap" id="composer-wrap">
+        <form class="composer" id="composer" autocomplete="off">
+          <button class="icon-button composer-extra" id="composer-extra" type="button" aria-label="상품 검색" title="상품 검색"><span data-icon="search"></span></button>
+          <label for="question" class="visually-hidden">상품명이나 궁금한 점</label>
+          <input id="question" name="question" maxlength="500" placeholder="물어보세요" enterkeyhint="send">
+          <button class="icon-button composer-mic" id="composer-mic" type="button" aria-label="음성 질문 시작" hidden><span data-icon="mic"></span></button>
+          <button class="round primary" id="composer-primary" type="submit" aria-label="보내기" disabled><span data-icon="send"></span></button>
+        </form>
+      </div>
+    </footer>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <dialog class="sheet" id="search-sheet" aria-labelledby="search-title">
+    <header class="sheet-header"><h2 id="search-title">상품 검색</h2><button class="icon-button" type="button" data-dismiss aria-label="상품 검색 닫기"><span data-icon="close"></span></button></header>
+    <form id="search-form" class="search-form" role="search">
+      <label class="visually-hidden" for="search-query">상품명 또는 브랜드</label>
+      <input type="search" id="search-query" maxlength="100" placeholder="상품명 또는 브랜드" enterkeyhint="search">
+      <button class="button primary" type="submit">검색</button>
+    </form>
+    <div class="sheet-scroll">
+      <p class="status-copy" id="search-status" role="status">상품 이름으로 검색해 보세요.</p>
+      <div id="search-results" class="product-list"></div>
+      <button class="button load-more" type="button" id="search-more" hidden>더 보기</button>
+    </div>
+  </dialog>
+
+  <dialog class="sheet detail-sheet" id="detail-sheet" aria-labelledby="detail-title">
+    <header class="sheet-header"><h2 id="detail-title">상품 정보</h2><button class="icon-button" type="button" data-dismiss aria-label="상품 정보 닫기"><span data-icon="close"></span></button></header>
+    <div id="detail-scroll" class="sheet-scroll detail-scroll"></div>
+    <footer id="detail-actions" class="sheet-actions" hidden>
+      <button class="button" id="detail-memo" type="button">쇼핑메모에 담기</button>
+      <button class="button primary" id="detail-ask" type="button">이 상품 질문하기</button>
+    </footer>
+  </dialog>
+
+  <dialog class="sheet memo-sheet" id="memo-sheet" aria-labelledby="memo-title">
+    <header class="sheet-header"><h2 id="memo-title">쇼핑메모</h2><button class="icon-button" type="button" data-dismiss aria-label="쇼핑메모 닫기"><span data-icon="close"></span></button></header>
+    <form class="search-form" id="memo-form">
+      <label for="memo-query" class="visually-hidden">쇼핑메모 상품 찾기</label>
+      <input type="search" id="memo-query" maxlength="100" placeholder="담고 싶은 상품 찾기" enterkeyhint="search">
+      <button class="button" type="submit">검색</button>
+    </form>
+    <div class="sheet-scroll">
+      <div id="memo-results" class="memo-results" hidden></div>
+      <p id="memo-storage-status" class="status-copy" role="status" hidden></p>
+      <div id="memo-items"></div>
+    </div>
+    <footer id="memo-actions" class="sheet-actions" hidden><button class="button" id="memo-clear-completed" type="button">완료 항목 삭제</button></footer>
+  </dialog>
+
+  <dialog class="sheet compact-sheet" id="store-sheet" aria-labelledby="store-title">
+    <header class="sheet-header"><h2 id="store-title">점포 선택</h2><button class="icon-button" type="button" data-dismiss aria-label="점포 선택 닫기"><span data-icon="close"></span></button></header>
+    <div class="sheet-scroll" id="stores"></div>
+  </dialog>
+
+  <dialog class="sheet compact-sheet" id="barcode-sheet" aria-labelledby="barcode-title">
+    <header class="sheet-header"><h2 id="barcode-title">바코드 번호 입력</h2><button class="icon-button" type="button" data-dismiss aria-label="바코드 입력 닫기"><span data-icon="close"></span></button></header>
+    <form class="search-form" id="barcode-form">
+      <label class="visually-hidden" for="barcode-query">상품 포장 바코드 번호</label>
+      <input type="text" id="barcode-query" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="상품 포장 바코드 번호">
+      <button class="button primary" type="submit">확인</button>
+    </form>
+    <p class="status-copy" id="barcode-status" role="status"></p>
+  </dialog>
+</body>
+</html>

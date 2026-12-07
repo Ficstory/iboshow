@@ -1,0 +1,31 @@
+plugins { id 'com.android.application'; id 'org.jetbrains.kotlin.android' }
+android {
+    namespace 'dev.portfolio.iboshow'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'dev.portfolio.iboshow'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0-demo'
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    kotlinOptions { jvmTarget = '17' }
+    def searchAssetsDir = layout.buildDirectory.dir('generated/sharedSearchAssets')
+    def bundle = rootProject.file('scripts/build-shared-search.mjs')
+    def searchAssets = tasks.register('prepareSharedSearch', Exec) {
+        inputs.files(bundle, rootProject.file('../emart-backend/src/search-engine.mjs'),
+            rootProject.file('../emart-backend/src/search-intent.mjs'), rootProject.file('../emart-backend/data/search-rules.json'))
+        outputs.file(searchAssetsDir.map { it.file('shared-search.js') })
+        commandLine 'node', bundle.absolutePath, searchAssetsDir.get().asFile.absolutePath
+    }
+    sourceSets.main.assets.srcDir(searchAssetsDir.get().asFile)
+    tasks.named('preBuild').configure { dependsOn(searchAssets) }
+    buildTypes { release { minifyEnabled false } }
+}
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'junit:junit:4.13.2'
+}

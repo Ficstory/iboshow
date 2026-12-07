@@ -1,0 +1,382 @@
+{
+  "schema_version": 1,
+  "data_version": "synthetic-public-1",
+  "stores": [
+    {
+      "id": "store-001",
+      "name": "예제중앙점"
+    },
+    {
+      "id": "store-002",
+      "name": "예제해안점"
+    },
+    {
+      "id": "store-003",
+      "name": "예제공원점"
+    }
+  ],
+  "items": [
+    {
+      "id": "sample-apple-red",
+      "name": "예제 빨간 사과 1kg",
+      "brand": "예제키친",
+      "category": "과일",
+      "unit": "1kg",
+      "price": 4500,
+      "stock": [
+        8,
+        10,
+        4
+      ],
+      "aliases": [
+        "사과",
+        "빨간사과",
+        "apple"
+      ],
+      "flyer": true,
+      "is_demo": true,
+      "demo_summary": "빨간 사과를 찾는 검색 흐름을 위한 가상 상품입니다.",
+      "related_ids": [
+        "sample-apple-green",
+        "sample-yogurt"
+      ],
+      "stores": [
+        {
+          "quantity": 8,
+          "price_observation": null,
+          "price": 4500,
+          "store_id": "store-001"
+        },
+        {
+          "quantity": 10,
+          "price_observation": null,
+          "price": 4700,
+          "store_id": "store-002"
+        },
+        {
+          "quantity": 4,
+          "price_observation": null,
+          "price": 4400,
+          "store_id": "store-003"
+        }
+      ]
+    },
+    {
+      "id": "sample-apple-green",
+      "name": "예제 초록 사과 1kg",
+      "brand": "예제키친",
+      "category": "과일",
+      "unit": "1kg",
+      "price": 4200,
+      "stock": [
+        0,
+        10,
+        4
+      ],
+      "aliases": [
+        "사과",
+        "초록사과",
+        "apple"
+      ],
+      "flyer": false,
+      "is_demo": true,
+      "demo_summary": "색상과 품절 필터를 비교하기 위한 가상 상품입니다.",
+      "related_ids": [
+        "sample-apple-red",
+        "sample-salad"
+      ],
+      "stores": [
+        {
+          "quantity": 0,
+          "price_observation": null,
+          "price": 4200,
+          "store_id": "store-001"
+        },
+        {
+          "quantity": 10,
+          "price_observation": null,
+          "price": 4400,
+          "store_id": "store-002"
+        },
+        {
+          "quantity": 4,
+          "price_observation": null,
+          "price": 4100,
+          "store_id": "store-003"
+        }
+      ]
+    },
+    {
+      "id": "sample-milk",
+      "name": "예제 우유 1L",
+      "brand": "예제키친",
+      "category": "유제품",
+      "unit": "1L",
+      "price": 2800,
+      "stock": [
+        12,
+        10,
+        4
+      ],
+      "aliases": [
+        "우유",
+        "milk"
+      ],
+      "flyer": true,
+      "is_demo": true,
+      "demo_summary": "시리얼과 함께 고르는 장보기 흐름을 위한 가상 상품입니다.",
+      "related_ids": [
+        "sample-oat",
+        "sample-cereal",
+        "sample-toast"
+      ],
+      "stores": [
+        {
+          "quantity": 12,
+          "price_observation": null,
+          "price": 2800,
+          "store_id": "store-001"
+        },
+        {
+          "quantity": 10,
+          "price_observation": null,
+          "price": 3000,
+          "store_id": "store-002"
+        },
+        {
+          "quantity": 4,
+          "price_observation": null,
+          "price": 2700,
+          "store_id": "store-003"
+        }
+      ]
+    },
+    {
+      "id": "sample-oat",
+      "name": "예제 귀리 음료 1L",
+      "brand": "예제키친",
+      "category": "음료",
+      "unit": "1L",
+      "price": 3200,
+      "stock": [
+        7,
+        10,
+        4
+      ],
+      "aliases": [
+        "귀리",
+        "귀리음료",
+        "oat"
+      ],
+      "flyer": false,
+      "is_demo": true,
+      "demo_summary": "우유와 함께 비교하는 음료 검색 예제입니다.",
+      "related_ids": [
+        "sample-milk",
+        "sample-cereal"
+      ],
+      "stores": [
+        {
+          "quantity": 7,
+          "price_observation": null,
+          "price": 3200,
+          "store_id": "store-001"
+        },
+        {
+          "quantity": 10,
+          "price_observation": null,
+          "price": 3400,
+          "store_id": "store-002"
+        },
+        {
+          "quantity": 4,
+          "price_observation": null,
+          "price": 3100,
+          "store_id": "store-003"
+        }
+      ]
+    },
+    {
+      "id": "sample-cereal",
+      "name": "예제 통곡물 시리얼 300g",
+      "brand": "예제키친",
+      "category": "간편식",
+      "unit": "300g",
+      "price": 3900,
+      "stock": [
+        9,
+        10,
+        4
+      ],
+      "aliases": [
+        "시리얼",
+        "통곡물",
+        "cereal"
+      ],
+      "flyer": true,
+      "is_demo": true,
+      "demo_summary": "아침 식사 조합을 살펴보기 위한 가상 상품입니다.",
+      "related_ids": [
+        "sample-milk",
+        "sample-oat",
+        "sample-yogurt"
+      ],
+      "stores": [
+        {
+          "quantity": 9,
+          "price_observation": null,
+          "price": 3900,
+          "store_id": "store-001"
+        },
+        {
+          "quantity": 10,
+          "price_observation": null,
+          "price": 4100,
+          "store_id": "store-002"
+        },
+        {
+          "quantity": 4,
+          "price_observation": null,
+          "price": 3800,
+          "store_id": "store-003"
+        }
+      ]
+    },
+    {
+      "id": "sample-yogurt",
+      "name": "예제 플레인 요거트 450g",
+      "brand": "예제키친",
+      "category": "유제품",
+      "unit": "450g",
+      "price": 3600,
+      "stock": [
+        5,
+        10,
+        4
+      ],
+      "aliases": [
+        "요거트",
+        "플레인",
+        "yogurt"
+      ],
+      "flyer": false,
+      "is_demo": true,
+      "demo_summary": "과일과 시리얼의 연관 상품 동선을 위한 예제입니다.",
+      "related_ids": [
+        "sample-cereal",
+        "sample-apple-red"
+      ],
+      "stores": [
+        {
+          "quantity": 5,
+          "price_observation": null,
+          "price": 3600,
+          "store_id": "store-001"
+        },
+        {
+          "quantity": 10,
+          "price_observation": null,
+          "price": 3800,
+          "store_id": "store-002"
+        },
+        {
+          "quantity": 4,
+          "price_observation": null,
+          "price": 3500,
+          "store_id": "store-003"
+        }
+      ]
+    },
+    {
+      "id": "sample-salad",
+      "name": "예제 채소 샐러드 200g",
+      "brand": "예제키친",
+      "category": "채소",
+      "unit": "200g",
+      "price": 4100,
+      "stock": [
+        4,
+        10,
+        4
+      ],
+      "aliases": [
+        "샐러드",
+        "채소",
+        "salad"
+      ],
+      "flyer": false,
+      "is_demo": true,
+      "demo_summary": "간단한 한 끼를 구성하는 상품 탐색 예제입니다.",
+      "related_ids": [
+        "sample-toast",
+        "sample-apple-green"
+      ],
+      "stores": [
+        {
+          "quantity": 4,
+          "price_observation": null,
+          "price": 4100,
+          "store_id": "store-001"
+        },
+        {
+          "quantity": 10,
+          "price_observation": null,
+          "price": 4300,
+          "store_id": "store-002"
+        },
+        {
+          "quantity": 4,
+          "price_observation": null,
+          "price": 4000,
+          "store_id": "store-003"
+        }
+      ]
+    },
+    {
+      "id": "sample-toast",
+      "name": "예제 통밀 식빵 400g",
+      "brand": "예제키친",
+      "category": "베이커리",
+      "unit": "400g",
+      "price": 3400,
+      "stock": [
+        6,
+        10,
+        4
+      ],
+      "aliases": [
+        "식빵",
+        "빵",
+        "통밀",
+        "toast"
+      ],
+      "flyer": false,
+      "is_demo": true,
+      "demo_summary": "장보기 메모 수량과 합계를 살펴보기 위한 예제입니다.",
+      "related_ids": [
+        "sample-milk",
+        "sample-salad"
+      ],
+      "stores": [
+        {
+          "quantity": 6,
+          "price_observation": null,
+          "price": 3400,
+          "store_id": "store-001"
+        },
+        {
+          "quantity": 10,
+          "price_observation": null,
+          "price": 3600,
+          "store_id": "store-002"
+        },
+        {
+          "quantity": 4,
+          "price_observation": null,
+          "price": 3300,
+          "store_id": "store-003"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "dataset_version": "portfolio-1",
+  "is_demo": true,
+  "notice": "공개 포트폴리오를 위해 만든 예제 데이터입니다.",
+  "default_customer_id": "customer-demo-001",
+  "customers": [
+    {
+      "id": "customer-demo-001",
+      "display_name": "예제 고객",
+      "description": "포트폴리오 예제"
+    }
+  ],
+  "receipts": []
+}

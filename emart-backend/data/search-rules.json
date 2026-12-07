@@ -1,0 +1,182 @@
+{
+  "version": "2026-11-23.1",
+  "scope": "승인된 목록의 검색과 후보 정렬. 등록명·브랜드·별칭·판매 단위·진열 분류만으로 상품 관련 사실을 확정하지 않는다.",
+  "evidence_policy": "evidence는 규칙을 설계한 등록 자료 또는 기존 검색 요구사항의 예시이다. 제품명으로 인식한 유형·표시는 derived_from_registered_text로 반환한다. 혼합 진열 분류의 일치는 registered_category이며 상품별 식품유형을 뜻하지 않는다. 개별 상품의 명시 증거는 search_attributes의 key와 evidence_ref가 함께 공급된 경우만 사용한다. 밀키트 검색은 표제의 밀키트·간편조리세트 또는 정확히 일치한 등록 상품의 출처 확인 식품유형만 사용한다. 혼합 진열 분류는 별도 분류 조건으로 제공한다.",
+  "brands": [
+    {
+      "terms": [
+        "노브랜드",
+        "No Brand"
+      ],
+      "evidence": [
+        "data/field-catalog.json#ssg-1000709003762",
+        "test/field-catalog.test.mjs"
+      ]
+    },
+    {
+      "terms": [
+        "5K프라이스",
+        "5K Price"
+      ],
+      "evidence": [
+        "data/official-detail-catalog.json#app-sku-2507281069781",
+        "test/meat-search.test.mjs"
+      ]
+    },
+    {
+      "terms": [
+        "크라운",
+        "CROWN"
+      ],
+      "evidence": [
+        "data/field-catalog.json#ssg-0000007291156",
+        "data/field-catalog.json#ssg-1000020084667"
+      ]
+    },
+    {
+      "terms": [
+        "롯데웰푸드",
+        "롯데",
+        "LOTTE"
+      ],
+      "evidence": [
+        "data/field-catalog.json#ssg-1000543761380",
+        "data/field-catalog.json#ssg-1000885864545"
+      ]
+    },
+    {
+      "terms": [
+        "코카콜라",
+        "Coca-Cola"
+      ],
+      "evidence": [
+        "data/field-catalog.json#ssg-0000007109715",
+        "data/field-catalog.json#ssg-1000870082840"
+      ]
+    },
+    {
+      "terms": [
+        "CJ제일제당",
+        "CJ"
+      ],
+      "evidence": [
+        "data/official-detail-catalog.json#app-sku-8801007903699",
+        "data/field-catalog.json#ssg-1000051950409"
+      ]
+    },
+    {
+      "terms": [
+        "매일",
+        "매일유업"
+      ],
+      "evidence": [
+        "data/field-catalog.json#ssg-0000008094408",
+        "data/field-catalog.json#ssg-1000026680931"
+      ]
+    }
+  ],
+  "spellings": [
+    {
+      "terms": [
+        "초코하임",
+        "쵸코하임"
+      ],
+      "evidence": [
+        "data/field-catalog.json#ssg-0000007291156",
+        "test/snack-packages.test.mjs"
+      ]
+    },
+    {
+      "terms": [
+        "초콜릿",
+        "초콜렛"
+      ],
+      "evidence": [
+        "data/official-detail-catalog.json#ref-nobrand-milk-chocolate-90g"
+      ]
+    }
+  ],
+  "features": [
+    {"key":"olive_oil","kind":"type","terms":["올리브유","올리브오일","올리브 오일"],"name_pattern":"올리브(?:오일|유)","exclude_pattern":"참치|통조림|소스|마요네즈|드레싱|스파게티|파스타|비누","evidence":["data/imports/2026-11-11-olive-related/public-products/8003250000761.json","data/imports/2026-11-11-olive-related/public-products/8410090051257.json"]},
+    {"key":"extra_virgin","kind":"attribute","terms":["엑스트라버진","엑스트라 버진","엑스트라버전","엑스트라 버전","extra virgin"],"name_pattern":"엑스트라버[진전]","evidence":["data/imports/2026-11-11-olive-related/public-products/0764412179845.json","data/imports/2026-11-11-olive-related/public-products/2087685936273.json"]},
+    {"key":"meat","kind":"type","terms":["고기"],"name_pattern":"한우|소고기|쇠고기|소불고기|소갈비|우삼겹|차돌박이|립아이|척아이롤|돼지|한돈|청정돈|돈(?:등갈비|갈비|목살|목심|앞다리|뒷다리|삼겹|등심|안심)|삼겹살|항정살|가브리살|닭(?:고기|가슴살|안심|다리|윗날개|날개|윙|근위|볶음탕|백숙|절단)|토종닭|영계|생닭|목살|목심|다짐육|갈비|오리|스테이크","category_pattern":"^(?:정육(?:계란(?:류)?)?|축산(?:물)?|육류)$","exclude_pattern":"계란|달걀|유정란|구운란|반숙란|메추리알|미역국|육개장|국밥|곰탕|설렁탕|찌개(?!용)|카레|짜장|만두|육포|소시지|돈[까가]스|리얼바|가슴살볼|가슴살꼬치|가슴살한입큐브|가슴살스테이크|가슴살찹스테이크|샐러드|치킨맛|데리야끼|숯불|직화|훈제|그릴드|블랙페퍼|제육볶음|오돌뼈볶음","evidence":["data/field-catalog.json#ssg-1000533713966","data/official-detail-catalog.json#app-sku-1121490000000"],"literal_in_named_dish":true},
+    {"key":"butchery","kind":"type","terms":["정육","육류"],"name_pattern":"한우|소고기|쇠고기|소불고기|소갈비|우삼겹|차돌박이|립아이|척아이롤|돼지|한돈|청정돈|돈(?:등갈비|갈비|목살|목심|앞다리|뒷다리|삼겹|등심|안심)|삼겹살|항정살|가브리살|닭(?:고기|가슴살|안심|다리|윗날개|날개|윙|근위|볶음탕|백숙|절단)|토종닭|영계|생닭|목살|목심|다짐육|갈비|오리|스테이크","category_pattern":"^(?:정육(?:계란(?:류)?)?|축산(?:물)?|육류)$","exclude_pattern":"계란|달걀|유정란|구운란|반숙란|메추리알|미역국|육개장|국밥|곰탕|설렁탕|찌개(?!용)|카레|짜장|만두|육포|소시지|돈[까가]스|리얼바|가슴살볼|가슴살꼬치|가슴살한입큐브|가슴살스테이크|가슴살찹스테이크|샐러드|치킨맛|데리야끼|숯불|직화|훈제|그릴드|블랙페퍼|제육볶음|오돌뼈볶음","evidence":["data/field-catalog.json#ssg-1000533713966","data/official-detail-catalog.json#app-sku-1121490000000"]},
+    {"key":"raw_meat","kind":"type","terms":["생고기"],"name_pattern":"한우|소고기|쇠고기|소불고기|소갈비|우삼겹|차돌박이|립아이|척아이롤|돼지|한돈|청정돈|돈(?:등갈비|갈비|목살|목심|앞다리|뒷다리|삼겹|등심|안심)|삼겹살|항정살|가브리살|닭(?:고기|가슴살|안심|다리|윗날개|날개|윙|근위|볶음탕|백숙|절단)|토종닭|영계|생닭|목살|목심|다짐육|갈비|오리|스테이크","category_pattern":"^(?:정육(?:계란(?:류)?)?|축산(?:물)?|육류)$","exclude_pattern":"계란|달걀|유정란|구운란|반숙란|메추리알|미역국|육개장|국밥|곰탕|설렁탕|찌개(?!용)|카레|짜장|만두|육포|소시지|돈[까가]스|리얼바|가슴살볼|가슴살꼬치|가슴살한입큐브|가슴살스테이크|가슴살찹스테이크|샐러드|치킨맛|데리야끼|숯불|직화|훈제|그릴드|블랙페퍼|제육볶음|오돌뼈볶음|양념","evidence":["data/field-catalog.json#ssg-1000005145837","data/official-detail-catalog.json#app-sku-2507281069781"]},
+    {"key":"beef","kind":"type","terms":["소고기","쇠고기"],"name_pattern":"한우|소고기|쇠고기|소불고기|소갈비|우삼겹|차돌박이|립아이|척아이롤","category_pattern":"^(?:정육(?:계란(?:류)?)?|축산(?:물)?|육류)$","exclude_pattern":"계란|달걀|유정란|구운란|반숙란|메추리알|미역국|육개장|국밥|곰탕|설렁탕|찌개(?!용)|카레|짜장|만두|육포|소시지|돈[까가]스|리얼바|가슴살볼|가슴살꼬치|가슴살한입큐브|가슴살스테이크|가슴살찹스테이크|샐러드|치킨맛|데리야끼|숯불|직화|훈제|그릴드|블랙페퍼|제육볶음|오돌뼈볶음","evidence":["data/official-detail-catalog.json#app-sku-1121490000000","data/field-catalog.json#ssg-1000555782199"],"literal_in_named_dish":true,"literal_terms":["소고기","쇠고기"]},
+    {"key":"pork","kind":"type","terms":["돼지고기","돼지"],"name_pattern":"돼지|한돈|청정돈|돈(?:등갈비|갈비|목살|목심|앞다리|뒷다리|삼겹|등심|안심)|삼겹살|항정살|가브리살","category_pattern":"^(?:정육(?:계란(?:류)?)?|축산(?:물)?|육류)$","exclude_pattern":"계란|달걀|유정란|구운란|반숙란|메추리알|미역국|육개장|국밥|곰탕|설렁탕|찌개(?!용)|카레|짜장|만두|육포|소시지|돈[까가]스|리얼바|가슴살볼|가슴살꼬치|가슴살한입큐브|가슴살스테이크|가슴살찹스테이크|샐러드|치킨맛|데리야끼|숯불|직화|훈제|그릴드|블랙페퍼|제육볶음|오돌뼈볶음|한우|소고기|쇠고기|소불고기|소갈비|우삼겹|차돌박이|립아이|척아이롤","evidence":["data/field-catalog.json#ssg-1000533713966","data/official-detail-catalog.json#app-sku-2507281069781"],"literal_in_named_dish":true},
+    {"key":"chicken","kind":"type","terms":["닭고기"],"name_pattern":"닭(?:고기|가슴살|안심|다리|윗날개|날개|윙|근위|볶음탕|백숙|절단)|토종닭|영계|생닭","category_pattern":"^(?:정육(?:계란(?:류)?)?|축산(?:물)?|육류)$","exclude_pattern":"계란|달걀|유정란|구운란|반숙란|메추리알|미역국|육개장|국밥|곰탕|설렁탕|찌개(?!용)|카레|짜장|만두|육포|소시지|돈[까가]스|리얼바|가슴살볼|가슴살꼬치|가슴살한입큐브|가슴살스테이크|가슴살찹스테이크|샐러드|치킨맛|데리야끼|숯불|직화|훈제|그릴드|블랙페퍼|제육볶음|오돌뼈볶음","evidence":["data/field-catalog.json#ssg-1000795114469","data/field-catalog.json#ssg-1000018651129"],"literal_in_named_dish":true},
+    {"key":"neck","kind":"type","terms":["목심","목살"],"name_pattern":"목심|목살","category_pattern":"^(?:정육(?:계란(?:류)?)?|축산(?:물)?|육류)$","exclude_pattern":"계란|달걀|유정란|구운란|반숙란|메추리알|미역국|육개장|국밥|곰탕|설렁탕|찌개(?!용)|카레|짜장|만두|육포|소시지|돈[까가]스|리얼바|가슴살볼|가슴살꼬치|가슴살한입큐브|가슴살스테이크|가슴살찹스테이크|샐러드|치킨맛|데리야끼|숯불|직화|훈제|그릴드|블랙페퍼|제육볶음|오돌뼈볶음","evidence":["data/field-catalog.json#ssg-1000005145837","data/official-detail-catalog.json#app-sku-2507281069781","test/meat-search.test.mjs"],"literal_in_named_dish":true},
+    {"key":"pork_neck","kind":"type","terms":["돈목심","돈목살","돼지목심","돼지목살"],"name_pattern":"돈목[심살]|돼지.*목[심살]","category_pattern":"^(?:정육(?:계란(?:류)?)?|축산(?:물)?|육류)$","exclude_pattern":"계란|달걀|유정란|구운란|반숙란|메추리알|미역국|육개장|국밥|곰탕|설렁탕|찌개(?!용)|카레|짜장|만두|육포|소시지|돈[까가]스|리얼바|가슴살볼|가슴살꼬치|가슴살한입큐브|가슴살스테이크|가슴살찹스테이크|샐러드|치킨맛|데리야끼|숯불|직화|훈제|그릴드|블랙페퍼|제육볶음|오돌뼈볶음","evidence":["data/field-catalog.json#ssg-1000549746995","data/official-detail-catalog.json#app-sku-2507281069781","test/meat-search.test.mjs"],"literal_in_named_dish":true},
+    {"key":"belly","kind":"type","terms":["삼겹살"],"name_pattern":"삼겹살","category_pattern":"^(?:정육(?:계란(?:류)?)?|축산(?:물)?|육류)$","exclude_pattern":"계란|달걀|유정란|구운란|반숙란|메추리알|미역국|육개장|국밥|곰탕|설렁탕|찌개(?!용)|카레|짜장|만두|육포|소시지|돈[까가]스|리얼바|가슴살볼|가슴살꼬치|가슴살한입큐브|가슴살스테이크|가슴살찹스테이크|샐러드|치킨맛|데리야끼|숯불|직화|훈제|그릴드|블랙페퍼|제육볶음|오돌뼈볶음","evidence":["data/field-catalog.json#ssg-1000533713966"],"literal_in_named_dish":true},
+    {"key":"egg","kind":"type","terms":["계란","달걀"],"name_pattern":"(?:계란|달걀|유정란|구운란|반숙란|(?:특|대|왕|초|중|소)란)","evidence":["data/field-catalog.json#ssg-0000007452329","data/field-catalog.json#ssg-1000521642936"],"category_pattern":"^(?:정육(?:계란(?:류)?)?|축산(?:물)?|육류)$","exclude_pattern":"과자|쿠키|파이|샌드위치|젤리|장조림|오믈렛|계란말이|메추리알"},
+    {"key":"milk","kind":"type","terms":["우유"],"name_pattern":"우유|굿밀크|멸균밀크|후레쉬밀크|퍼스트밀크","evidence":["data/field-catalog.json#ssg-0000007095585","data/field-catalog.json#ssg-1000057388235","data/field-catalog.json#ssg-1000277628967","data/official-detail-catalog.json#app-sku-8801104212991"],"category_pattern":"^(?:우유유제품|유제품|유제품냉장|상품|가공식품|음료간식)$","exclude_pattern":"우유맛|우유로|밀크초코|초콜릿|초콜렛|과자|쿠키|크래커|비스킷|웨하스|치즈|두유|요거트|요구르트|짜요짜요|요플레|아이스크림|카페라떼|커피|캔디|캐러멜|카라멜|케이크|빵|생크림"},
+    {"key":"plain_milk","kind":"type","terms":["흰우유","백색우유"],"name_pattern":"흰우유|백색우유|우유|굿밀크|멸균밀크|후레쉬밀크|퍼스트밀크","evidence":["data/field-catalog.json#ssg-0000007095585","data/field-catalog.json#ssg-1000057388235","data/field-catalog.json#ssg-1000277628967","data/official-detail-catalog.json#app-sku-8801104212991","data/field-catalog.json#ssg-1000105409183","data/field-catalog.json#ssg-1000105409075"],"category_pattern":"^(?:우유유제품|유제품|유제품냉장|상품|가공식품|음료간식)$","exclude_pattern":"우유맛|우유로|밀크초코|초콜릿|초콜렛|과자|쿠키|크래커|비스킷|웨하스|치즈|두유|요거트|요구르트|짜요짜요|요플레|아이스크림|카페라떼|커피|캔디|캐러멜|카라멜|케이크|빵|생크림|딸기|바나나|초코|코코아|커피|말차|메론|멜론|망고|고구마|고칼슘검은콩|흑임자"},
+    {"key":"soy_milk","kind":"type","terms":["두유"],"name_pattern":"두유","evidence":["data/field-catalog.json#ssg-1000586502817"],"exclude_pattern":"두유맛|두유로|두유푸딩|과자|쿠키|빵|케이크"},
+    {"key":"yogurt","kind":"type","terms":["요거트","요구르트"],"name_pattern":"요거트|요구르트|요플레|짜요짜요|다논그릭","evidence":["data/field-catalog.json#ssg-1000419163155","data/field-catalog.json#ssg-1000563418457","data/official-detail-catalog.json#app-sku-8801104240321"],"exclude_pattern":"요거트맛|요구르트맛|요거트드레싱|요거트소스|스낵|과자|쿠키|아이스크림|케이크"},
+    {"key":"cheese","kind":"type","terms":["치즈"],"name_pattern":"치즈|모짜렐라|모차렐라|슈레드|체다","evidence":["data/field-catalog.json#ssg-1000825296207","data/field-catalog.json#ssg-1000017917188"],"exclude_pattern":"치즈맛|피자|핫도그|과자|소프트콘|쿠키|케이크|몽쉘|크래커|드레싱|소스","literal_in_named_dish":true},
+    {"key":"butter","kind":"type","terms":["버터"],"name_pattern":"버터","evidence":["data/catalog.json#demo-053","data/official-detail-catalog.json#ref-nobrand-butter-salt-popcorn-100g"],"exclude_pattern":"버터맛|쿠키|팝콘|버터링|버터밀크|땅콩버터|피넛버터|갈릭버터새우|베이커리"},
+    {"key":"water","kind":"type","terms":["생수"],"name_pattern":"생수|미네랄워터|트루워터|삼다수|백산수|아이시스|평창수|동원샘물|스파클생수","evidence":["data/field-catalog.json#ssg-1000043901189","data/field-catalog.json#ssg-1000784457105"],"category_pattern":"^(?:생수음료주류|주류|음료|음료간식|상품|가공식품)$","exclude_pattern":"탄산|스파클링|토닉|커피|유자맛"},
+    {"key":"sparkling_water","kind":"type","terms":["탄산수"],"name_pattern":"탄산수|씨그램|트레비|빅토리아스파클링|스파클링워터","evidence":["data/catalog.json#demo-082","data/field-catalog.json#ssg-1000530308425"],"exclude_pattern":"토닉워터|알콜|맥주|사이다"},
+    {"key":"cola","kind":"type","terms":["콜라"],"name_pattern":"코카콜라|펩시|콜라","evidence":["data/field-catalog.json#ssg-0000007109715","data/field-catalog.json#ssg-1000870082840"],"use_full_name":true,"category_pattern":"^(?:생수음료주류|주류|음료|음료간식|상품|가공식품)$","exclude_pattern":"콜라겐|젤리|사탕|캔디|콜라맛"},
+    {"key":"juice","kind":"type","terms":["주스","쥬스"],"name_pattern":"주스|쥬스|델몬트.*드링크","evidence":["data/field-catalog.json#ssg-0000006613875","data/official-detail-catalog.json#app-sku-8801115338086"],"exclude_pattern":"주스맛|쥬스맛|젤리|향수","named_dish":true},
+    {"key":"coffee","kind":"type","terms":["커피"],"name_pattern":"커피|아메리카노|카페라떼|카푸치노|콜드브루|커피포리","evidence":["data/field-catalog.json#ssg-1000696295827","data/official-detail-catalog.json#ssg-1000103647391"],"exclude_pattern":"커피맛|젤리|쿠키|사탕|케이크|아이스크림|크래커"},
+    {"key":"wine","kind":"type","terms":["와인"],"name_pattern":"와인|카베르네|샤르도네|메를로|소비뇽|피노누아|쉬라즈","evidence":["data/field-catalog.json#ssg-1000600899765","src/product-kind.mjs"],"category_pattern":"^(?:생수음료주류|주류|음료|음료간식|상품|가공식품)$","exclude_pattern":"와인맛|와인잔|오프너|명란|식초|소스|숙성|젤리|향수"},
+    {"key":"chips","kind":"type","terms":["감자칩","포테이토칩"],"name_pattern":"감자칩|포카칩|포테토칩|포테이토칩","evidence":["data/field-catalog.json#ssg-1000709003762","data/official-detail-catalog.json#ref-lays-classic-chips-184-2g"],"exclude_pattern":"감자칩맛|포카칩맛"},
+    {"key":"cookies","kind":"type","terms":["쿠키","비스킷","크래커"],"name_pattern":"쿠키|비스킷|크래커","evidence":["data/official-detail-catalog.json#app-sku-2000000233413","data/official-detail-catalog.json#app-sku-2000000203409"],"exclude_pattern":"쿠키맛|크래커맛|아이스크림|쿠키앤크림|쿠키크림|초콜릿바"},
+    {"key":"snack","kind":"type","terms":["과자","스낵"],"name_pattern":"과자|스낵|감자칩|고구마칩|포카칩|포테토칩|포테이토칩|나쵸|나초|콘칩|팝콘|쵸코하임|초코하임|몽쉘|참쌀선과|쿠키|크래커|비스킷|웨하스","evidence":["data/field-catalog.json#ssg-1000709003762","data/field-catalog.json#ssg-0000007291156","data/official-detail-catalog.json#app-sku-8801111922517"],"exclude_pattern":"과자맛|스낵맛|팝콘맛|쿠키맛|아이스크림"},
+    {"key":"jam","kind":"type","terms":["잼","쨈"],"name_pattern":"잼|쨈","evidence":["data/catalog.json#demo-065","src/product-kind.mjs"],"exclude_pattern":"쿠키|빵|파이|샌드위치|잼맛","named_dish":true},
+    {"key":"tofu","kind":"type","terms":["두부"],"name_pattern":"두부","evidence":["data/field-catalog.json#ssg-1000040538045","data/field-catalog.json#ssg-1000626955513","data/verified-prepared-details.json#ssg-1000052318622"],"exclude_pattern":"찌개(?!용|겸용|두부)|김치찌개|순두부찌개(?!용)|전골|마파두부|두부면|스낵|과자|두부볼"},
+    {"key":"ramen","kind":"type","terms":["라면"],"name_pattern":"라면|신라면|너구리|짜파게티|진짬뽕|불닭볶음면|안성탕면|진라면","evidence":["data/official-detail-catalog.json#app-sku-8801045525655","data/official-detail-catalog.json#app-sku-2000000331904"],"exclude_pattern":"라면맛|라면스낵|라면과자|라면용기","named_dish":true},
+    {"key":"dumpling","kind":"type","terms":["만두"],"name_pattern":"만두","evidence":["data/official-detail-catalog.json#app-sku-8801007301648","data/field-catalog.json#ssg-1000886722935"],"named_dish":true,"exclude_pattern":"만두맛|만두전골|만둣국|만두국|만두피"},
+    {"key":"seaweed_soup","kind":"type","terms":["미역국"],"name_pattern":"미역국","evidence":["data/field-catalog.json#ssg-1000039119267","data/official-detail-catalog.json#app-sku-8801392032998"],"named_dish":true,"exclude_pattern":"미역국라면|미역국용"},
+    {"key":"stew","kind":"type","terms":["찌개"],"name_pattern":"찌개|전골|밀푀유나베","evidence":["data/field-catalog.json#ssg-1000052318622","data/verified-prepared-details.json#ssg-1000052318622"],"named_dish":true,"exclude_pattern":"찌개용|찌개두부|찌개겸용|양념|소스|찌개맛"},
+    {"key":"kimchi_stew","kind":"type","terms":["김치찌개"],"name_pattern":"김치찌개","evidence":["data/field-catalog.json#ssg-1000052318622"],"named_dish":true,"exclude_pattern":"김치찌개용|김치찌개맛|김치찌개양념"},
+    {"key":"curry","kind":"type","terms":["카레"],"name_pattern":"카레","evidence":["data/field-catalog.json#ssg-0000006609550"],"named_dish":true,"exclude_pattern":"카레맛|카레용"},
+    {"key":"jajang","kind":"type","terms":["짜장","자장"],"name_pattern":"짜장|자장","evidence":["data/field-catalog.json#ssg-0000006609552"],"named_dish":true,"exclude_pattern":"짜장맛|자장맛"},
+    {"key":"meal_kit","kind":"type","terms":["밀키트","간편조리세트"],"name_pattern":"밀키트|간편조리세트","exclude_pattern":"밀키트용|밀키트재료|밀키트소스|밀키트맛|간편조리세트용","alternative_scope":"밀키트/간편식","evidence":["data/verified-prepared-details.json#ssg-1000768602033","data/verified-prepared-details.json#ssg-1000052318622"],"exact_evidence":[{"id":"ssg-1000768602033","identity":{"name":"피코크 NEW 송탄식 부대찌개 1.467kg","brand":"피코크","unit":"1.467kg"},"evidence_ref":"data/verified-prepared-details.json#ssg-1000768602033"}]},
+    {"key":"prepared_aisle","kind":"category","terms":["밀키트/간편식"],"category_pattern":"^(?:밀키트간편식|냉동간편식|밀키트|간편식)$","category_sufficient":true,"evidence":["data/field-catalog.json#ssg-1000052318622","data/official-detail-catalog.json#app-sku-8801007301648"]},
+    {"key":"prepared","kind":"type","terms":["간편식"],"name_pattern":"간편식","evidence":["data/field-catalog.json#ssg-1000052318622","test/field-catalog.test.mjs"],"category_pattern":"^(?:밀키트간편식|냉동간편식|밀키트|간편식)$","category_sufficient":true},
+    {"key":"processed","kind":"category","terms":["가공식품"],"category_pattern":"^(?:가공식품|밀키트간편식|냉동간편식|간편식)$","category_sufficient":true,"evidence":["data/field-catalog.json#ssg-1000052318622","data/official-detail-catalog.json#app-sku-2000000203409","test/field-catalog.test.mjs"]},
+    {"key":"seafood","kind":"category","terms":["수산물","수산","해산물"],"category_pattern":"^(?:수산|수산물|수산물건해산|해산물)$","category_sufficient":true,"evidence":["data/field-catalog.json#ssg-1000848556030","data/official-detail-catalog.json#app-sku-1315690000000"]},
+    {"key":"dairy","kind":"category","terms":["유제품"],"category_pattern":"^(?:우유유제품|유제품|유제품냉장)$","category_sufficient":true,"evidence":["data/field-catalog.json#ssg-1000825296207","data/official-detail-catalog.json#app-sku-8801104212991"]},
+    {"key":"produce","kind":"category","terms":["농산물","농산"],"category_pattern":"^(?:농산|농산물|과일|채소)$","category_sufficient":true,"evidence":["data/official-detail-catalog.json#app-sku-1341420000000","data/field-catalog.json#ssg-1000017850945"]},
+    {"key":"fruit","kind":"category","terms":["과일"],"category_pattern":"^(?:과일|과일채소)$","category_sufficient":true,"evidence":["data/field-catalog.json#ssg-1000829127106","data/field-catalog.json#ssg-1000045258266"]},
+    {"key":"vegetable","kind":"category","terms":["채소","야채"],"category_pattern":"^(?:채소|과일채소)$","category_sufficient":true,"evidence":["data/field-catalog.json#ssg-1000004887901","data/field-catalog.json#ssg-0000009592840"]},
+    {"key":"shrimp","kind":"type","terms":["새우"],"name_pattern":"새우|슈림프","evidence":["data/field-catalog.json#ssg-1000848556030","data/official-detail-catalog.json#app-sku-2087686051906","data/runtime/runtime-catalog.json#ssg-1000876611992"],"category_pattern":"^(?:과일|채소|농산|신선식품|과일채소|농산물|수산(?:물건해산)?)$","exclude_pattern":"주스|쥬스|음료|퓨레|시럽|소스|맛|케이크|크래커|스낵|초콜릿|젤리|새우깡|만두|튀김|김밥|부각","literal_in_named_dish":true},
+    {"key":"seaweed_crisp","kind":"type","terms":["김부각"],"name_pattern":"김부각","named_dish":true,"evidence":["data/runtime/runtime-catalog.json#ssg-1000876611992"]},
+    {"key":"mushroom","kind":"type","terms":["버섯"],"name_pattern":"버섯|양송이|새송이|팽이|표고|느타리","evidence":["data/field-catalog.json#ssg-1000004887901","data/field-catalog.json#ssg-1000018141092"],"category_pattern":"^(?:과일|채소|농산|신선식품|과일채소|농산물|수산(?:물건해산)?)$","exclude_pattern":"주스|쥬스|음료|퓨레|시럽|소스|맛|케이크|크래커|스낵|초콜릿|젤리"},
+    {"key":"tomato","kind":"type","terms":["토마토"],"name_pattern":"토마토","evidence":["data/field-catalog.json#ssg-1000017850945","data/official-detail-catalog.json#app-sku-8801115338086"],"category_pattern":"^(?:과일|채소|농산|신선식품|과일채소|농산물|수산(?:물건해산)?)$","exclude_pattern":"주스|쥬스|음료|퓨레|시럽|소스|맛|케이크|크래커|스낵|초콜릿|젤리","literal_in_named_dish":true},
+    {"key":"apple","kind":"type","terms":["사과"],"name_pattern":"사과","evidence":["data/field-catalog.json#ssg-0000007017422","data/official-detail-catalog.json#app-sku-1500000006310"],"category_pattern":"^(?:과일|채소|농산|신선식품|과일채소|농산물|수산(?:물건해산)?)$","exclude_pattern":"주스|쥬스|음료|퓨레|시럽|소스|맛|케이크|크래커|스낵|초콜릿|젤리","literal_in_named_dish":true},
+    {"key":"tissue","kind":"type","terms":["화장지","롤티슈","두루마리휴지"],"name_pattern":"화장지|롤티슈|두루마리휴지","evidence":["data/field-catalog.json#ssg-1000349401215"],"exclude_pattern":"물티슈|키친타월|키친타올"},
+    {"key":"wet_wipes","kind":"type","terms":["물티슈","물휴지"],"name_pattern":"물티슈|물휴지","evidence":["data/field-catalog.json#ssg-1000051612209"]},
+    {"key":"kitchen_towel","kind":"type","terms":["키친타월","키친타올"],"name_pattern":"키친타월|키친타올","evidence":["data/catalog.json#demo-093"]},
+    {"key":"detergent","kind":"type","terms":["세제"],"name_pattern":"세제|세탁세제|주방세제","evidence":["data/catalog.json#demo-091","data/catalog.json#demo-092","src/product-kind.mjs"]},
+    {"key":"shampoo","kind":"type","terms":["샴푸"],"name_pattern":"샴푸","evidence":["src/product-kind.mjs"],"exclude_pattern":"샴푸브러시|샴푸솔"},
+    {"key":"soy_sauce","kind":"type","terms":["간장"],"name_pattern":"간장","evidence":["src/product-kind.mjs"],"exclude_pattern":"간장맛|간장치킨|간장새우|간장게장|간장떡볶이|간장계란|간장불고기"},
+    {"key":"soybean_paste","kind":"type","terms":["된장"],"name_pattern":"된장","evidence":["src/product-kind.mjs"],"exclude_pattern":"된장찌개|된장국|된장맛|된장소스"},
+    {"key":"ssamjang","kind":"type","terms":["쌈장"],"name_pattern":"쌈장","evidence":["data/official-detail-catalog.json#app-sku-8801007052816"],"exclude_pattern":"쌈장맛"},
+    {"key":"gochujang","kind":"type","terms":["고추장"],"name_pattern":"고추장","evidence":["src/product-kind.mjs"],"exclude_pattern":"고추장맛|고추장불고기|고추장삼겹살|고추장찌개|고추장볶음밥"},
+    {"key":"sauce","kind":"type","terms":["소스"],"name_pattern":"소스","category_pattern":"^(?:가공식품|상품|소스조미료|소스|밀키트간편식)$","exclude_pattern":"훈제오리|폭립|재료모둠|소스맛","named_dish":true,"evidence":["data/runtime/runtime-catalog.json#ref-tomato-salsa-300g","data/official-detail-catalog.json#app-sku-2087686086779","data/field-catalog.json#ssg-1000809428482"]},
+    {"key":"pasta_sauce","kind":"type","terms":["파스타소스","스파게티소스"],"name_pattern":"(?:파스타|스파게티).*소스","evidence":["data/official-detail-catalog.json#app-sku-2087686028540","data/official-detail-catalog.json#app-sku-8801392176173"],"named_dish":true},
+    {"key":"pasta","kind":"type","terms":["파스타","파스타면"],"name_pattern":"파스타|스파게티|링귀니|펜네|푸실리","exclude_pattern":"소스|드레싱|스프|수프|과자|스낵|파스타볼|파스타접시|파스타용기|포크|집게|냄비","evidence":["data/runtime/runtime-catalog.json#app-sku-2087686085741","data/runtime/runtime-catalog.json#app-sku-8801005962698","data/runtime/runtime-catalog.json#app-sku-8076802085981","data/runtime/runtime-catalog.json#ref-spaghetti-500g"]},
+    {"key":"linguine","kind":"type","terms":["링귀니"],"name_pattern":"링귀니","exclude_pattern":"소스|드레싱|스프|수프|과자|스낵|접시|용기|포크|집게|냄비","evidence":["data/runtime/runtime-catalog.json#app-sku-2087686085741","data/runtime/runtime-catalog.json#app-sku-2000000849072"]},
+    {"key":"domestic","kind":"attribute","terms":["국산","국내산"],"name_pattern":"국내산|국산","evidence":["data/field-catalog.json#ssg-1000533713966","data/field-catalog.json#ssg-1000040538045"]},
+    {"key":"imported","kind":"attribute","terms":["수입산"],"name_pattern":"수입산","evidence":["test/meat-search.test.mjs"]},
+    {"key":"spanish","kind":"attribute","terms":["스페인산","스페인"],"name_pattern":"스페인","evidence":["data/official-detail-catalog.json#app-sku-2507281069781"]},
+    {"key":"american","kind":"attribute","terms":["미국산","미국"],"name_pattern":"미국","evidence":["data/field-catalog.json#ssg-1000048616755"]},
+    {"key":"australian","kind":"attribute","terms":["호주산","호주"],"name_pattern":"호주","evidence":["test/meat-search.test.mjs"]},
+    {"key":"frozen","kind":"attribute","terms":["냉동"],"name_pattern":"냉동(?!보관)|^냉동보관","evidence":["data/field-catalog.json#ssg-1000533713966","data/official-detail-catalog.json#app-sku-2507281069781","data/official-detail-catalog.json#app-sku-8801007301648"],"category_pattern":"^(?:냉동식품|냉동간편식|냉동디저트)$","category_sufficient":true},
+    {"key":"chilled","kind":"attribute","terms":["냉장"],"name_pattern":"냉장(?!보관)|^냉장보관","evidence":["data/field-catalog.json#ssg-1000017309689","data/field-catalog.json#ssg-1000004795403"]},
+    {"key":"thin_slice","kind":"attribute","terms":["대패"],"name_pattern":"대패","evidence":["data/field-catalog.json#ssg-1000533713966","data/official-detail-catalog.json#app-sku-2507281069781"]},
+    {"key":"scored","kind":"attribute","terms":["칼집"],"name_pattern":"칼집","evidence":["test/meat-search.test.mjs"]},
+    {"key":"soup_cut","kind":"attribute","terms":["국거리"],"name_pattern":"국거리","evidence":["data/official-detail-catalog.json#app-sku-1121490000000"]},
+    {"key":"for_frying","kind":"attribute","terms":["부침용","부침"],"name_pattern":"부침","evidence":["data/field-catalog.json#ssg-1000010195656","data/field-catalog.json#ssg-1000005421972"]},
+    {"key":"for_grilling","kind":"attribute","terms":["구이용"],"name_pattern":"구이용|바로구이","evidence":["data/field-catalog.json#ssg-1000005145837","data/field-catalog.json#ssg-1000549746995"]},
+    {"key":"zero_label","kind":"attribute","terms":["제로"],"name_pattern":"제로","evidence":["data/field-catalog.json#ssg-0000007109715","data/field-catalog.json#ssg-1000788283989"]},
+    {"key":"unlabeled","kind":"attribute","terms":["무라벨"],"name_pattern":"무라벨","evidence":["data/field-catalog.json#ssg-1000043901189","data/field-catalog.json#ssg-1000784457105"]},
+    {"key":"lactose_free_label","kind":"attribute","terms":["락토프리"],"name_pattern":"락토프리","evidence":["data/field-catalog.json#ssg-1000308764991"]},
+    {"key":"low_fat_label","kind":"attribute","terms":["저지방"],"name_pattern":"저지방","evidence":["data/field-catalog.json#ssg-0000008094408","data/field-catalog.json#ssg-0000008626466"]},
+    {"key":"organic_label","kind":"attribute","terms":["유기농"],"name_pattern":"유기농","evidence":["data/field-catalog.json#ssg-1000031785422","data/field-catalog.json#ssg-1000687092568"]},
+    {"key":"diffuser","kind":"type","terms":["디퓨저","디퓨져","방향제"],"name_pattern":"디퓨저|디퓨져|방향제","evidence":["data/runtime/runtime-catalog.json#emart-barcode-8805787947140"]}
+  ]
+}

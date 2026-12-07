@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>이보쇼 · 검색 진단 대시보드</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+  <svg class="icon-definitions" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="icon-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/></symbol>
+    <symbol id="icon-message" viewBox="0 0 24 24"><path d="M21 14a3 3 0 0 1-3 3H8l-5 4V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3Z"/><path d="M7 8h10M7 12h6"/></symbol>
+    <symbol id="icon-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.2 1.8c-1.1.8-1.7 1.2-1.7 2.7M12 17h.01"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="icon-empty" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M8 10.5h5"/></symbol>
+    <symbol id="icon-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 17h.01"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  </defs></svg>
+  <a class="skip" href="#main">본문으로 이동</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="대시보드 안내">
+      <a class="brand" href="#overview" aria-label="이보쇼 운영 대시보드"><svg class="brand-logo" viewBox="0 0 112 48" aria-hidden="true"><g fill="none" stroke="#ffd32f" stroke-width="3.2" stroke-linecap="round"><circle cx="20" cy="23" r="14"/><path d="M30 34L38 42"/></g><text class="brand-e" x="11" y="32">e</text><text class="brand-name" x="40" y="34">보쇼</text></svg><small>운영 대시보드</small></a>
+      <p class="nav-label">모니터링</p>
+      <nav aria-label="주요 메뉴">
+        <a class="nav-link active" href="#overview"><span class="nav-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-grid"></use></svg></span>진단 개요</a>
+        <a class="nav-link nav-sessions" href="#session-browser"><span class="nav-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-list"></use></svg></span>세션 기록</a>
+        <a class="nav-link" href="#voc"><span class="nav-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-message"></use></svg></span>고객 의견 · VOC</a>
+        <a class="nav-link" href="#reading-guide"><span class="nav-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-help"></use></svg></span>기록 읽는 법</a>
+      </nav>
+      <div class="sidebar-note"><span class="environment">시연 운영 도구</span><p>카메라 관찰부터 상품 검색까지<br>수집된 흐름을 확인합니다.</p><span>이마트 × 리테일테크</span></div>
+    </aside>
+    <div class="main-shell">
+      <header class="topbar"><span class="breadcrumb">모니터링 <span aria-hidden="true">/</span> <strong id="page-label">검색 진단</strong></span><div class="connection"><span id="connection-dot" class="dot" aria-hidden="true"></span><span id="connection-state" role="status">연결되지 않음</span><button id="logout" class="quiet" type="button" hidden>연결 해제</button></div></header>
+      <main id="main">
+        <section id="overview" class="page-heading" aria-labelledby="title"><div><h1 id="title">검색 진단 대시보드</h1><p>무엇을 읽고, 어떤 검색어로 찾았는지 확인하세요.</p></div><span class="timezone">한국시간 · KST</span></section>
+        <form id="auth-form" class="auth-panel"><div class="auth-copy"><strong>진단 기록 연결</strong><span>기존 데모 접근 토큰을 입력하세요. 이 페이지에서만 유지됩니다.</span></div><div class="auth-actions"><label class="sr-only" for="token">데모 접근 토큰</label><input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="데모 접근 토큰" required><button id="connect" class="primary" type="submit">연결하기</button></div></form>
+        <section id="diagnostic-metrics" class="metrics" aria-label="선택한 조회 기간의 수집 기록 요약">
+          <article class="metric"><div><h2>조회된 세션</h2><p class="metric-value"><strong id="metric-sessions">—</strong><span>개</span></p><p>선택 기간에 수집된 세션</p></div><span class="metric-icon blue" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-grid"></use></svg></span></article>
+          <article class="metric"><div><h2>상품 검색 요청</h2><p class="metric-value"><strong id="metric-searches">—</strong><span>건</span></p><p>실제 목록 조회 요청</p></div><span class="metric-icon blue" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-search"></use></svg></span></article>
+          <article class="metric"><div><h2>검색 결과 없음</h2><p class="metric-value"><strong id="metric-empty">—</strong><span>건</span></p><p>조회 결과가 0개인 기록</p></div><span class="metric-icon amber" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-empty"></use></svg></span></article>
+          <article class="metric"><div><h2>오류 기록</h2><p class="metric-value"><strong id="metric-errors">—</strong><span>건</span></p><p>오류·연결 거절·잠금 해제 실패</p></div><span class="metric-icon red" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-alert"></use></svg></span></article>
+        </section>
+        <section id="session-browser" class="browser-panel" aria-labelledby="browser-title">
+          <div class="browser-heading"><div><h2 id="browser-title">세션 탐색</h2><p>세션을 선택하면 검색어와 처리 결과를 보여드립니다.</p></div><span id="updated">아직 조회하지 않음</span></div>
+          <div class="toolbar" aria-label="조회 조건"><div class="toolbar-fields"><label for="hours">조회 기간<select id="hours"><option value="1">최근 1시간</option><option value="6">최근 6시간</option><option value="24" selected>최근 24시간</option><option value="72">최근 3일</option><option value="168">최근 7일</option></select></label><label class="filter-label" for="filter">세션 검색<input id="filter" type="search" placeholder="상품명, 검색어, 세션 ID" autocomplete="off"></label></div><div class="refresh-controls"><label class="check"><input id="auto" type="checkbox">15초 자동 갱신</label><button id="refresh" type="button" disabled>새로고침</button></div></div>
+          <p id="notice" class="notice" role="status">토큰으로 연결하면 진단 기록을 불러옵니다.</p>
+          <div class="workspace">
+            <aside class="sessions-panel" aria-labelledby="sessions-title"><div class="panel-heading"><h3 id="sessions-title">최근 세션 <span id="session-count" class="count">0</span></h3><span class="panel-hint">최근 기록순</span></div><div id="sessions" class="sessions"><p class="empty">연결 후 세션이 표시됩니다.</p></div></aside>
+            <section id="detail" class="detail-panel" aria-labelledby="detail-title" tabindex="-1"><div class="panel-heading"><h3 id="detail-title">세션 상세</h3><span id="event-count" class="panel-hint">0개 기록</span></div><div id="session-summary"></div><div id="event-toolbar" class="event-toolbar" hidden><div class="segmented" role="group" aria-label="표시할 기록"><button type="button" data-view="key" aria-pressed="true">주요 기록</button><button type="button" data-view="all" aria-pressed="false">전체 기록</button><button type="button" data-view="issues" aria-pressed="false">문제 기록</button></div><span id="event-hint"></span></div><div id="events"><div class="detail-empty"><span class="empty-symbol" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-list"></use></svg></span><h3>확인할 세션을 선택하세요</h3><p>검색어와 인식·조회 결과가 여기에 표시됩니다.</p></div></div></section>
+          </div>
+        </section>
+        <section id="voc" hidden aria-labelledby="voc-title">
+          <div class="metrics" aria-label="조회된 고객 의견 요약">
+            <article class="metric"><div><h2>전체 고객 의견</h2><p class="metric-value"><strong id="voc-total">—</strong><span>건</span></p><p>선택 기간에 수집된 의견</p></div><span class="metric-icon blue" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-list"></use></svg></span></article>
+            <article class="metric"><div><h2>불편 의견</h2><p class="metric-value"><strong id="voc-complaint">—</strong><span>건</span></p><p>이용 중 겪은 어려움</p></div><span class="metric-icon amber" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-alert"></use></svg></span></article>
+            <article class="metric"><div><h2>개선 요청</h2><p class="metric-value"><strong id="voc-suggestion">—</strong><span>건</span></p><p>바라는 기능과 서비스</p></div><span class="metric-icon blue" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-plus"></use></svg></span></article>
+            <article class="metric"><div><h2>칭찬</h2><p class="metric-value"><strong id="voc-praise">—</strong><span>건</span></p><p>도움이 된 경험</p></div><span class="metric-icon green" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg></span></article>
+          </div>
+          <div class="browser-panel">
+            <div class="browser-heading"><div><h2 id="voc-title">고객 의견 모아보기</h2><p>동의한 고객의 대화에서 추출한 의견입니다. AI 분류·요약은 원문과 함께 검토하세요.</p></div><span id="voc-updated">아직 조회하지 않음</span></div>
+            <div class="toolbar voc-toolbar"><div class="toolbar-fields"><label for="voc-hours">VOC 조회 기간<select id="voc-hours"><option value="24">최근 24시간</option><option value="168" selected>최근 7일</option><option value="720">최근 30일</option></select></label><label for="voc-category">의견 유형<select id="voc-category"><option value="all">전체 의견</option><option value="complaint">불편 의견</option><option value="suggestion">개선 요청</option><option value="praise">칭찬</option></select></label><label class="filter-label" for="voc-filter">의견 검색<input id="voc-filter" type="search" placeholder="고객 발언 또는 요약 검색" autocomplete="off"></label></div><button id="voc-refresh" type="button" disabled>VOC 새로고침</button></div>
+            <p id="voc-notice" class="notice" role="status">토큰으로 연결하면 고객 의견을 불러옵니다.</p>
+            <div class="voc-list-heading"><strong>고객 의견 <span id="voc-count" class="count">0</span></strong><span>최근 수집순</span></div>
+            <div id="voc-list"><div class="detail-empty"><span class="empty-symbol" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-message"></use></svg></span><h3>고객 의견을 기다리고 있습니다</h3><p>동의한 대화에서 수집한 의견이 여기에 표시됩니다.</p></div></div>
+          </div>
+          <p class="voc-guide">고객 발언 중 의견에 해당하는 부분만 표시합니다. 자동 분류는 검토용이며, 검색 실패 기록은 검색 진단에서 확인할 수 있습니다.</p>
+        </section>
+        <details id="reading-guide" class="reading-guide"><summary>기록 읽는 법</summary><div><p><strong>주요 기록</strong>은 관찰·검색·판정·오류를 보여줍니다. 연결 시작·종료와 반복 프레임은 전체 기록에서 확인할 수 있습니다.</p><p><strong>조회 0개</strong>는 검색 결과가 없다는 뜻입니다. 상품 인식 실패나 서버 오류와는 다릅니다. ‘출처 확보 상품 후보’의 반환 수는 최대 5개입니다.</p><p>지표는 조회된 기록 기준이며 세션 검색과 관계없이 선택 기간 전체를 집계합니다. 조회 한도에 도달하면 일부 기록만 포함됩니다. 원문이 수집되지 않은 정보는 추정하지 않습니다.</p></div></details>
+        <footer>수집된 기록 기준 · 시각은 한국시간(Asia/Seoul) · 진단 자동 갱신은 화면이 보일 때만 실행됩니다.</footer>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "dataset_version": "portfolio-1",
+  "is_demo": true,
+  "catalog_items": [],
+  "relations": [
+    {
+      "from_product_id": "sample-milk",
+      "to_product_id": "sample-cereal",
+      "kind": "pairs_with",
+      "reason": "우유에 시리얼을 넣어 한 그릇으로 먹을 수 있어요.",
+      "source": {
+        "kind": "curated_demo"
+      }
+    },
+    {
+      "from_product_id": "sample-cereal",
+      "to_product_id": "sample-milk",
+      "kind": "pairs_with",
+      "reason": "우유에 시리얼을 넣어 한 그릇으로 먹을 수 있어요.",
+      "source": {
+        "kind": "curated_demo"
+      }
+    },
+    {
+      "from_product_id": "sample-milk",
+      "to_product_id": "sample-toast",
+      "kind": "pairs_with",
+      "reason": "토스트에 우유를 곁들여 간단한 아침을 준비할 수 있어요.",
+      "source": {
+        "kind": "curated_demo"
+      }
+    },
+    {
+      "from_product_id": "sample-toast",
+      "to_product_id": "sample-milk",
+      "kind": "pairs_with",
+      "reason": "토스트에 우유를 곁들여 간단한 아침을 준비할 수 있어요.",
+      "source": {
+        "kind": "curated_demo"
+      }
+    },
+    {
+      "from_product_id": "sample-oat",
+      "to_product_id": "sample-cereal",
+      "kind": "pairs_with",
+      "reason": "시리얼에 귀리 음료를 부어 함께 먹을 수 있어요.",
+      "source": {
+        "kind": "curated_demo"
+      }
+    },
+    {
+      "from_product_id": "sample-cereal",
+      "to_product_id": "sample-oat",
+      "kind": "pairs_with",
+      "reason": "시리얼에 귀리 음료를 부어 함께 먹을 수 있어요.",
+      "source": {
+        "kind": "curated_demo"
+      }
+    },
+    {
+      "from_product_id": "sample-apple-red",
+      "to_product_id": "sample-yogurt",
+      "kind": "pairs_with",
+      "reason": "사과를 잘라 플레인 요거트에 올릴 수 있어요.",
+      "source": {
+        "kind": "curated_demo"
+      }
+    },
+    {
+      "from_product_id": "sample-yogurt",
+      "to_product_id": "sample-apple-red",
+      "kind": "pairs_with",
+      "reason": "사과를 잘라 플레인 요거트에 올릴 수 있어요.",
+      "source": {
+        "kind": "curated_demo"
+      }
+    },
+    {
+      "from_product_id": "sample-apple-green",
+      "to_product_id": "sample-salad",
+      "kind": "pairs_with",
+      "reason": "사과를 얇게 썰어 샐러드에 곁들일 수 있어요.",
+      "source": {
+        "kind": "curated_demo"
+      }
+    },
+    {
+      "from_product_id": "sample-salad",
+      "to_product_id": "sample-apple-green",
+      "kind": "pairs_with",
+      "reason": "사과를 얇게 썰어 샐러드에 곁들일 수 있어요.",
+      "source": {
+        "kind": "curated_demo"
+      }
+    },
+    {
+      "from_product_id": "sample-yogurt",
+      "to_product_id": "sample-cereal",
+      "kind": "pairs_with",
+      "reason": "요거트 위에 시리얼을 올리면 바삭한 식감을 더할 수 있어요.",
+      "source": {
+        "kind": "curated_demo"
+      }
+    },
+    {
+      "from_product_id": "sample-cereal",
+      "to_product_id": "sample-yogurt",
+      "kind": "pairs_with",
+      "reason": "요거트 위에 시리얼을 올리면 바삭한 식감을 더할 수 있어요.",
+      "source": {
+        "kind": "curated_demo"
+      }
+    },
+    {
+      "from_product_id": "sample-salad",
+      "to_product_id": "sample-toast",
+      "kind": "pairs_with",
+      "reason": "샐러드를 식빵 사이에 넣어 간단한 샌드위치를 만들 수 있어요.",
+      "source": {
+        "kind": "curated_demo"
+      }
+    },
+    {
+      "from_product_id": "sample-toast",
+      "to_product_id": "sample-salad",
+      "kind": "pairs_with",
+      "reason": "샐러드를 식빵 사이에 넣어 간단한 샌드위치를 만들 수 있어요.",
+      "source": {
+        "kind": "curated_demo"
+      }
+    }
+  ]
+}

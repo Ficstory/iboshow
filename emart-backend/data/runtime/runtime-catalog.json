@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "dataset_version": "portfolio-1",
+  "notice": "공개 포트폴리오를 위해 만든 예제 데이터입니다.",
+  "stores": [
+    {
+      "id": "store-001",
+      "name": "예제중앙점"
+    },
+    {
+      "id": "store-002",
+      "name": "예제해안점"
+    },
+    {
+      "id": "store-003",
+      "name": "예제공원점"
+    }
+  ],
+  "items": [
+    {
+      "id": "sample-apple-red",
+      "name": "예제 빨간 사과 1kg",
+      "brand": "예제키친",
+      "unit": "1kg",
+      "category": "과일",
+      "aliases": [
+        "사과",
+        "빨간사과"
+      ],
+      "is_demo": true,
+      "identity_status": "curated_demo",
+      "data_policy": "verified_prices_demo_stock",
+      "stock": [
+        5,
+        3,
+        6
+      ],
+      "stock_status": "synthetic_demo",
+      "flyer": false,
+      "price": null,
+      "original": null,
+      "price_observations": [],
+      "location": ""
+    },
+    {
+      "id": "sample-apple-green",
+      "name": "예제 초록 사과 1kg",
+      "brand": "예제키친",
+      "unit": "1kg",
+      "category": "과일",
+      "aliases": [
+        "사과",
+        "청사과"
+      ],
+      "is_demo": true,
+      "identity_status": "curated_demo",
+      "data_policy": "verified_prices_demo_stock",
+      "stock": [
+        5,
+        3,
+        6
+      ],
+      "stock_status": "synthetic_demo",
+      "flyer": false,
+      "price": null,
+      "original": null,
+      "price_observations": [],
+      "location": ""
+    },
+    {
+      "id": "sample-milk",
+      "name": "예제 우유 1L",
+      "brand": "예제키친",
+      "unit": "1L",
+      "category": "유제품",
+      "aliases": [
+        "우유"
+      ],
+      "is_demo": true,
+      "identity_status": "curated_demo",
+      "data_policy": "verified_prices_demo_stock",
+      "stock": [
+        5,
+        3,
+        6
+      ],
+      "stock_status": "synthetic_demo",
+      "flyer": false,
+      "price": null,
+      "original": null,
+      "price_observations": [],
+      "location": ""
+    },
+    {
+      "id": "sample-oat",
+      "name": "예제 귀리 음료 1L",
+      "brand": "예제키친",
+      "unit": "1L",
+      "category": "음료",
+      "aliases": [
+        "오트",
+        "귀리음료"
+      ],
+      "is_demo": true,
+      "identity_status": "curated_demo",
+      "data_policy": "verified_prices_demo_stock",
+      "stock": [
+        5,
+        3,
+        6
+      ],
+      "stock_status": "synthetic_demo",
+      "flyer": false,
+      "price": null,
+      "original": null,
+      "price_observations": [],
+      "location": ""
+    },
+    {
+      "id": "sample-cereal",
+      "name": "예제 통곡물 시리얼 300g",
+      "brand": "예제키친",
+      "unit": "300g",
+      "category": "간편식",
+      "aliases": [
+        "시리얼"
+      ],
+      "is_demo": true,
+      "identity_status": "curated_demo",
+      "data_policy": "verified_prices_demo_stock",
+      "stock": [
+        5,
+        3,
+        6
+      ],
+      "stock_status": "synthetic_demo",
+      "flyer": false,
+      "price": null,
+      "original": null,
+      "price_observations": [],
+      "location": ""
+    },
+    {
+      "id": "sample-yogurt",
+      "name": "예제 플레인 요거트 450g",
+      "brand": "예제키친",
+      "unit": "450g",
+      "category": "유제품",
+      "aliases": [
+        "요거트",
+        "요구르트"
+      ],
+      "is_demo": true,
+      "identity_status": "curated_demo",
+      "data_policy": "verified_prices_demo_stock",
+      "stock": [
+        5,
+        3,
+        6
+      ],
+      "stock_status": "synthetic_demo",
+      "flyer": false,
+      "price": null,
+      "original": null,
+      "price_observations": [],
+      "location": ""
+    },
+    {
+      "id": "sample-salad",
+      "name": "예제 채소 샐러드 200g",
+      "brand": "예제키친",
+      "unit": "200g",
+      "category": "채소",
+      "aliases": [
+        "샐러드"
+      ],
+      "is_demo": true,
+      "identity_status": "curated_demo",
+      "data_policy": "verified_prices_demo_stock",
+      "stock": [
+        5,
+        3,
+        6
+      ],
+      "stock_status": "synthetic_demo",
+      "flyer": false,
+      "price": null,
+      "original": null,
+      "price_observations": [],
+      "location": ""
+    },
+    {
+      "id": "sample-toast",
+      "name": "예제 통밀 식빵 400g",
+      "brand": "예제키친",
+      "unit": "400g",
+      "category": "베이커리",
+      "aliases": [
+        "식빵",
+        "토스트"
+      ],
+      "is_demo": true,
+      "identity_status": "curated_demo",
+      "data_policy": "verified_prices_demo_stock",
+      "stock": [
+        5,
+        3,
+        6
+      ],
+      "stock_status": "synthetic_demo",
+      "flyer": false,
+      "price": null,
+      "original": null,
+      "price_observations": [],
+      "location": ""
+    }
+  ],
+  "is_demo": true,
+  "data_policy": "verified_prices_demo_stock"
+}

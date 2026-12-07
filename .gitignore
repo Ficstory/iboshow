@@ -1,0 +1,14 @@
+.env
+.env.*
+*.keystore
+*.jks
+*.apk
+*.aab
+*.log
+local.properties
+.idea/
+.gradle/
+.kotlin/
+node_modules/
+build/
+.DS_Store
